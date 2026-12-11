@@ -1,0 +1,27 @@
+name: ASCII profile card
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hu553in/ascii-profile-card@v1
+        with:
+          config: |
+            card:
+              lines:
+                - { type: header, text: 'Salma Allam' }
+                - { type: kv, key: Role, value: 'Data Scientist & Data Analyst' }
+                - { type: kv, key: Languages, value: '{topLanguages}' }
+                - { type: blank }
+                - { type: kv, key: Repos, value: '{repos}' }
